@@ -273,6 +273,29 @@
           </widget>
          </item>
          <item>
+          <widget class="QGroupBox" name="refineGroup">
+           <property name="title">
+            <string>Refinement:</string>
+           </property>
+           <layout class="QVBoxLayout" name="verticalLayout_12b">
+            <item>
+             <layout class="QVBoxLayout" name="verticalLayout_tools">
+              <item>
+               <widget class="QPushButton" name="pbRefineVisible">
+                <property name="visible">
+                 <bool>true</bool>
+                </property>
+                <property name="text">
+                 <string>Refine visible segments</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
           <widget class="QGroupBox" name="uploadProgressGroup">
            <property name="title">
             <string>Upload progress:</string>

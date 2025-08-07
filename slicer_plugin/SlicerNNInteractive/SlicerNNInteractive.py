@@ -201,6 +201,7 @@ class SlicerNNInteractiveWidget(ScriptedLoadableModuleWidget, VTKObservationMixi
 
         self.ui.pbInteractionLassoCancel.clicked.connect(self.on_lasso_cancel_clicked)
 
+        self.ui.pbRefineVisible.clicked.connect(self.on_refine_visible_clicked)
         self.addObserver(slicer.app.applicationLogic().GetInteractionNode(), 
             slicer.vtkMRMLInteractionNode.InteractionModeChangedEvent, self.on_interaction_node_modified)
 
@@ -859,6 +860,25 @@ class SlicerNNInteractiveWidget(ScriptedLoadableModuleWidget, VTKObservationMixi
 
         self.ui.pbInteractionScribble.click()  # turn it off
         self.ui.pbInteractionScribble.click()  # turn it on
+
+    def on_refine_visible_clicked(self):
+        """
+        Applies nninteractive to the visible segments using fake scribble
+        """
+        segmentation_node = self.get_segmentation_node()
+        for segmentID in segmentation_node.GetSegmentation().GetSegmentIDs():
+            if segmentation_node.GetDisplayNode().GetSegmentVisibility(segmentID):
+                print(f"Refining {segmentID}")
+                self.segment_editor_node.SetSelectedSegmentID(segmentID)
+                mask = slicer.util.arrayFromSegmentBinaryLabelmap(
+                    segmentation_node, segmentID, self.get_volume_node()
+                )
+                prev_scribble_mask = mask * 0
+                diff_mask = mask - prev_scribble_mask
+                self._prev_scribble_mask = mask
+                self.lasso_or_scribble_prompt(
+                    mask=diff_mask, positive_click=self.is_positive, tp="scribble"
+                )
 
     ###############################################################################
     # Segmentation-related functions
